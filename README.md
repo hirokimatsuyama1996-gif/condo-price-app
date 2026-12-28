@@ -1,2 +1,31 @@
-# condo-price-app
-東京23区の中古マンション取引価格を予測する機械学習アプリ
+# 中古マンション価格診断
+
+東京23区で中古マンションを探す人向け、取引価格の参考値を推定する学習用Webアプリ。
+
+## 使用方法
+
+1. 国土交通省の不動産情報ライブラリのCSVが入った `Tokyo_20213_20262.zip` を、このフォルダ直下に置く。
+2. `pip install -r requirements.txt`
+3. `python train.py` で学習・評価し、model.joblib を保存。
+4. `streamlit run app.py` で起動。
+
+Streamlit Community Cloudでは、GitHubのリポジトリを指定し、メインファイルを app.py にする。
+model.joblib がない場合もZIPがあれば初回起動時に学習する。
+
+## モデル
+
+- 目的変数：取引価格（万円）
+- 説明変数：所在地の区、専有面積、築年数、駅徒歩分数
+- 前処理：欠損除外、数値変換、区のOne-Hotエンコーディング
+- モデル：scikit-learnのRandomForestRegressor
+- 評価：直近約20%の四半期を評価用として分離し、MAEとR²を確認
+- 評価後に全データで再学習する
+
+取引価格は過去の実績であり、最新の売出価格や将来価格を保証しない。
+同じ区内でも駅や物件状態で価格が異なる。
+
+## 出典
+
+国土交通省「不動産情報ライブラリ」（https://www.reinfolib.mlit.go.jp/）
+不動産取引価格情報を加工して作成。
+利用規約：https://www.reinfolib.mlit.go.jp/help/termsOfUse/
