@@ -58,4 +58,4 @@ with st.expander("モデルとデータについて"):
     st.caption("MAEは評価期間の実際の取引価格との平均的な絶対誤差です。個別物件の誤差範囲を保証しません。")
 
 st.divider()
-st.caption("出典：国土交通省 不動産情報ライブラリ（https://www.reinfolib.mlit.go.jp/）。不動産取引価格情報を加工して作成。")
+st.caption("出典：[国土交通省 不動産情報ライブラリ](https://www.reinfolib.mlit.go.jp/) — 不動産取引価格情報を加工して作成。")
